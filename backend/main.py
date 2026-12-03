@@ -35,7 +35,7 @@ app.include_router(users.router)
 app.include_router(chat.router)
 
 # ─── Health Check ─────────────────────────────────────────────────────────────
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 async def root():
     return {
         "service": "MediPulse AI Backend",
